@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Ojos - Drowsiness Detection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👁️ Detector de Ojos</h1>
+            <p>Detecta cuando tus ojos están cerrados y recibe una alerta sonora</p>
+        </header>
+
+        <main>
+            <div class="video-container">
+                <video id="video" autoplay muted playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div class="status-overlay">
+                    <div id="status" class="status-text">Iniciando...</div>
+                    <div id="confidence" class="confidence-text"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">Iniciar Detección</button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>Detener</button>
+                <button id="testSoundBtn" class="btn btn-test">Probar Sonido Súper Fuerte</button>
+            </div>
+
+            <div class="settings">
+                <div class="setting-item">
+                    <label for="sensitivity">Sensibilidad:</label>
+                    <input type="range" id="sensitivity" min="0.1" max="1" step="0.1" value="0.5">
+                    <span id="sensitivityValue">0.5</span>
+                </div>
+                <div class="setting-item">
+                    <label for="soundEnabled">Sonido:</label>
+                    <input type="checkbox" id="soundEnabled" checked>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Ojos Cerrados:</span>
+                    <span id="closedCount" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Tiempo Cerrados:</span>
+                    <span id="closedTime" class="stat-value">0s</span>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Teachable Machine & TensorFlow.js</p>
+        </footer>
+    </div>
+
+    <!-- Audio element for alert sound -->
+    <audio id="alertSound" preload="auto">
+        <source src="alert.mp3" type="audio/mpeg">
+        <source src="alert.wav" type="audio/wav">
+    </audio>
+
+    <!-- Load TensorFlow.js and Teachable Machine model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@latest/dist/mobilenet.min.js"></script>
+    <script src="https://unpkg.com/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="alert-sound.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
